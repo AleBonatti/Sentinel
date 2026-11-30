@@ -1,0 +1,55 @@
+# ─── Operating system / editors ───────────────────────────────
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# ─── Secrets (never commit) ──────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# GCP service-account key files — we never create these (Workload Identity), but just in case
+*-sa-key.json
+credentials*.json
+
+# ─── Node / TypeScript ───────────────────────────────────────
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# ─── Python ──────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ─── Large data: videos, model weights, recordings ──────────
+# Downloaded by scripts/fetch-sample-videos.sh, never committed
+data/
+*.mp4
+*.mkv
+# YOLO / CLIP weights are downloaded on first use
+*.pt
+*.onnx
+# MediaMTX recordings
+recordings/
+
+# ─── Terraform (from Phase 15) ───────────────────────────────
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+# NOTE: .terraform.lock.hcl is NOT ignored — it is a lockfile and gets committed
+
+# ─── Logs ────────────────────────────────────────────────────
+*.log
